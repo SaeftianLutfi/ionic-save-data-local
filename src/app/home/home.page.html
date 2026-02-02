@@ -1,28 +1,44 @@
-<ion-header [translucent]="true">
+<ion-header translucent="true">
   <ion-toolbar color="primary">
-    <ion-title>
-      Data Mahasiswa
-    </ion-title>
+    <ion-title>Data Mahasiswa</ion-title>
 
-    <!-- Tombol biasa di Header -->
     <ion-buttons slot="end">
-      <ion-button routerLink="/tambah-mhs">Tambah Mahasiswa</ion-button>
+      <ion-button routerLink="/tambah-mhs">
+        Tambah Mahasiswa
+      </ion-button>
     </ion-buttons>
-
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content fullscreen="true">
   <ion-list>
-    <ion-item *ngFor="let mhs of dataMahasiswa" [routerLink]="['/detail', mhs.id]" detail="true">
-      <ion-label>
+    <ion-item *ngFor="let mhs of dataMahasiswa">
+
+      <ion-label (click)="DetailPage(mhs.id)">
         <h2>{{ mhs.nama }}</h2>
         <p>Prodi: {{ mhs.jurusan }}</p>
       </ion-label>
+
+      <!-- Edit -->
+      <ion-button
+        fill="clear"
+        color="warning"
+        (click)="openEditModal(mhs)">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+
+      <!-- Hapus -->
+      <ion-button
+        fill="clear"
+        color="danger"
+        (click)="openHapusModal(mhs.id)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+
     </ion-item>
   </ion-list>
 
-  <!-- menambahkan button tambah melayang -->
+  <!-- Floating Action Button -->
   <ion-fab slot="fixed" vertical="bottom" horizontal="end">
     <ion-fab-button routerLink="/tambah-mhs">
       <ion-icon name="add"></ion-icon>

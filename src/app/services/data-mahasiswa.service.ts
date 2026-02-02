@@ -37,4 +37,34 @@ export class DataMahasiswaService {
       value: JSON.stringify(dataLama)
     });
   }
+
+  async hapusData(id: number) {
+    // 1. Ambil data lama dulu
+    const dataLama = await this.getData();
+
+    // 2. Hapus data berdasarkan ID
+    const index = dataLama.findIndex((mhs: any) => mhs.id === id);
+    dataLama.splice(index, 1);
+
+    // 3. Simpan kembali ke Preferences dalam bentuk String (JSON Stringify)
+    return await Preferences.set({
+      key: this.KEY_MAHASISWA,
+      value: JSON.stringify(dataLama)
+    });
+  }
+  
+  async updateData(mahasiswaBaru: any) {
+    // 1. Ambil data lama dulu
+    const dataLama = await this.getData();
+
+    // 2. Update data berdasarkan ID
+    const index = dataLama.findIndex((mhs: any) => mhs.id === mahasiswaBaru.id);
+    dataLama[index] = mahasiswaBaru;
+
+    // 3. Simpan kembali ke Preferences dalam bentuk String (JSON Stringify)
+    return await Preferences.set({
+      key: this.KEY_MAHASISWA,
+      value: JSON.stringify(dataLama)
+    });
+  }
 }
